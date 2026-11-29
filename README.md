@@ -1,96 +1,71 @@
 # cpp_practise
 
-C++ 练习仓库 —— 记录从零开始学 C++ 的每一次课后小练。
+按 [studycpp.cn](https://www.studycpp.cn/) 章节整理的 C++ 手写练习。每个练习目录都是独立的 Visual Studio 工程。
 
-- 教材：[C++学习网 studycpp.cn](https://www.studycpp.cn/)（[learncpp.com](https://www.learncpp.com/) 中文译站，28 章，每节带练习）
-- 用法：**每节示例都必须手敲并改动一处**，只看不敲不算学完
-- 范围：**本文件只记录本仓的 C++ 练习产出**；课程之外的算法、规划、笔记不进本文件
-- 最近更新：**2026-11-29**（第 21 章 21.0~21.14 已完成，三个章末练习通过构建与运行验收；下一步 22.0 智能指针和移动语义简介）
-
----
+[学习顺序](00_学习顺序.md) · [构建与运行](#构建与运行) · [练习记录](#练习记录) · [知识点索引](#知识点索引) · [报错速查](#编译--链接错误速查) · [源码编码](#源文件编码)
 
 ## 当前进度
 
-> 只写“现在在哪”；完整历史见 [练习记录](#练习记录)。
-
-| 项 | 状态 |
+| 项目 | 状态 |
 | --- | --- |
-| 教材进度 | **第 13 章全章（13.1~13.14）＋ 第 14 章 14.0~14.16 ＋ 15.0~15.8、15.10 ＋ 第 16 章全章（16.1~16.13，含章总结）＋ 第 17 章全章（17.1~17.13，含章总结）**（14.1 / 14.3 / 14.5~14.8 / 14.10 / 14.12~14.15 / 15.0~15.3 / 15.5 / 17.7~17.8、17.10~17.13 只读、无练习工程；14.4 / 14.9 / 14.11 / 第 14 章总结 / 15.4 / 15.6 / 15.8 / 第 15 章总结 / 16.1 / 16.2 / 16.3 / 16.5 / 16.7 / 16.8 / 第 16 章总结 / 17.1 / 17.2 / 17.3 / 17.5 / 17.6 / 17.9 / 第 17 章总结 有练习；15.7 / 15.9 / 16.4 未单独取证；16.9~16.13、17.10~17.13 为纯阅读节；第 18 章全章 18.0~18.3 已读（18.0 有习题、18.1~18.3 无习题），`18.0练习`（冒泡排序）已交；第 19 章全章 19.0~19.4 已读（19.1 习题已修正并验收、19.4 习题未交付）；20.0 练习已写但暂停、未计入进度；**第 21 章全章 21.0~21.14 已完成**） |
-| 最近产出 | `21章总结练习/`（`Average`）＋ `21章练习2/`（`IntArray`）＋ `21章练习3/`（`FixedPoint2`） |
-| 下一步 | **第 22 章 22.0 智能指针和移动语义简介** |
-| 第 21 章进度 | **21.0~21.14 已完成**。21.10 纯阅读结项，21.11~21.14 随三个章末练习收尾。 |
-| 最新产出（11/29） | 三个章末练习均经 MSBuild Debug x64 `Rebuild`，**exit=0、0 warning**。程序运行 **exit=0**，输出逐行匹配当前用例。 |
-| 验收口径 | MSBuild `Rebuild`（Debug / x64）**exit=0、0 warning**；程序输出逐行比对 |
+| 已完成 | 第 21 章「运算符重载」（21.0～21.14），2026-11-29 结项 |
+| 下一节 | 第 22 章 22.0「智能指针和移动语义简介」 |
+| 暂停 | 第 20 章，已有 `20.0练习/`，未计入学习进度 |
 
----
+11 月 29 日的三个章末练习均通过 MSBuild `Rebuild`（Debug / x64），零警告，当前测试用例输出逐行匹配。
 
-## 环境
-
-| 项 | 值 |
+| 工程 | 练习内容 |
 | --- | --- |
-| IDE | Visual Studio Community 2026（安装在 `D:\MVcode`） |
-| 编译器 | MSVC 14.51（`PlatformToolset` = `v145`） |
-| Windows SDK | 10.0.26100.0（`D:\Windows Kits\10`） |
-| C++ 标准 | C++20（`LanguageStandard` = `stdcpp20`） |
-| 目标平台 | x64（工程同时保留 Win32 配置） |
-| Git | 2.55.0.windows.3 |
+| [21章总结练习](21章总结练习/) | `Average` 的链式 `+=` 与流输出 |
+| [21章练习2](21章练习2/) | `IntArray` 的动态数组深拷贝与自我赋值 |
+| [21章练习3](21章练习3/) | `FixedPoint2` 的符号、进位与显式转换 |
 
----
+## 构建与运行
 
-## 快速导航
+环境为 Windows、Visual Studio 2026、MSVC `v145` 和 Windows SDK `10.0.26100.0`，工程使用 C++20。
 
-- [学习顺序索引](00_学习顺序.md)
-- [当前进度](#当前进度)
-- [环境](#环境)
-- [怎么构建和运行](#怎么构建和运行)
-- [练习记录](#练习记录)
-- [目录结构](#目录结构)
-- [编译 / 链接错误速查](#编译--链接错误速查)
-- [源文件编码](#源文件编码)
-- [知识点索引](#知识点索引)
-- [提交约定](#提交约定)
+在 Visual Studio 中打开练习目录里的 `.slnx`，选择 **Debug / x64**，按 **F5** 调试运行或 **Ctrl+F5** 直接运行。
 
----
-
-## 怎么构建和运行
-
-> 最短路径：打开对应 `.slnx` → **F5**；或在工程目录执行 `msbuild 工程.vcxproj /p:Configuration=Debug /p:Platform=x64`。
-
-### 在 Visual Studio 里
-
-1. 双击 `Project1_stdcout_sin_endl\Project1_stdcout_sin_endl.slnx`
-2. 按 **F5**（调试运行）或 **Ctrl+F5**（不调试直接运行）
-3. 控制台出现 `Enter two numbers separated by a space:`，输入形如 `3 5` 后回车
-
-### 命令行（Developer PowerShell for VS 2026）
+也可以在 **Developer PowerShell for VS 2026** 里从仓库根目录运行以下命令。
 
 ```powershell
-cd "D:\cpp_practise\Project1_stdcout_sin_endl"
-msbuild Project1_stdcout_sin_endl.vcxproj /p:Configuration=Debug /p:Platform=x64
-.\x64\Debug\Project1_stdcout_sin_endl.exe
+msbuild '.\21章总结练习\21章总结练习.vcxproj' /t:Rebuild /p:Configuration=Debug /p:Platform=x64
+if ($LASTEXITCODE -eq 0) {
+    & '.\21章总结练习\x64\Debug\21章总结练习.exe'
+}
 ```
 
-只编译单个文件也可以（不进 VS）：
+该程序依次输出 `0`、`4`、`6`、`12`、`6.5`、`7`、`7`，每个值一行。
 
-```powershell
-cl /nologo /EHsc /std:c++20 FileName.cpp
-.\FileName.exe
-```
+## 目录结构
 
-> ⚠️ **这条绕过 MSBuild，所以 `Directory.Build.props` 里的 `/source-charset:utf-8` 不会生效。**
-> 手打 `cl` 时要么源码**带 BOM**，要么自己补上选项：`cl /nologo /EHsc /std:c++20 /source-charset:utf-8 FileName.cpp`
-
----
+| 路径 | 用途 |
+| --- | --- |
+| [00_学习顺序.md](00_学习顺序.md) | 按教材章节查找练习工程 |
+| 各练习目录 | `.cpp` / `.h` 源码与 `.slnx`、`.vcxproj`、`.vcxproj.filters` 工程文件 |
+| [Directory.Build.props](Directory.Build.props) | 共享编译设置，包括 MSVC 源码字符集 |
+| [.gitignore](.gitignore) | 排除 `.vs/`、`x64/` 等本地构建产物 |
 
 ## 练习记录
 
-> 按日期**倒序**，最近的在最上面；日期列 = 提交日期，可与 `git log` 对上（只有小练 01 沿用练习日，实际提交在 10/04）。
+最近一批练习见[当前进度](#当前进度)。展开对应的记录可查验收输出与知识点。
+
+<details>
+<summary>2026-11-29 · day37</summary>
 
 | 日期 | 编号 | 文件 | 内容 | 知识点 |
 | --- | --- | --- | --- | --- |
 | 2026-11-29（day37） | 小练 74 | `21章练习3/main.cpp` | 第 21 章章末 `FixedPoint2` 练习。当前版本验证整数部分与小数部分的符号处理、超出两位的小数进位、显式 `double` 转换和输出。两行 `2.04`，四组符号用例的断言通过。 | `explicit operator double()`、友元校验函数、用除法和余数归一化小数部分 |
 | 2026-11-29（day37） | 小练 73 | `21章练习2/main.cpp` | 第 21 章章末 `IntArray` 练习。覆盖自我赋值和修改原数组后副本保持原值。实测两行 `5 8 2 3 6`，每行末尾一个空格。 | 拷贝构造、拷贝赋值、`delete[]`、下标与输出运算符 |
 | 2026-11-29（day37） | 小练 72 | `21章总结练习/main.cpp` | 第 21 章章末 `Average` 练习。覆盖空对象、连续累加、链式 `+=` 和拷贝。输出依次为 `0`、`4`、`6`、`12`、`6.5`、`7`、`7`。 | `operator+=` 返回对象引用，`operator<<` 输出当前平均值 |
+
+</details>
+
+<details>
+<summary>历次练习</summary>
+
+| 日期 | 编号 | 文件 | 内容 | 知识点 |
+| --- | --- | --- | --- | --- |
 | 2026-11-26（day36） | 小练 71 | `21.9练习/main.cpp` | 第 21 章 **21.9 重载括号运算符 `operator()`**：`MyString` 内部存 `std::string`；`MyString operator()(int start, int length)` 用 `std::string_view{ m_string }.substr(...)` 取子串，两个 `assert` 卡 `start >= 0` 与 `start + length <= length()`；友元 `operator<<` 打印；验收 `s(7, 5)` → `world`，Rebuild **exit=0、0 warning**、运行 **exit=0** | `operator()` 让对象可像函数一样调用（函数对象）；返回新 `MyString` 而不是引用；`string_view::substr` 的结果要转回 `MyString`（走隐式构造）；`assert` 只在 Debug 生效，Release 下越界会静默返回短串；⚠️ 只 `#include <iostream>` / `<cassert>`，`std::string` / `std::string_view` 靠传递包含，正式写法应补 `<string>` / `<string_view>` |
 | 2026-11-26（day36） | 小练 70 | `21.8练习/main.cpp` | 第 21 章 **21.8 重载下标运算符 `operator[]`**：`GradeMap` 用 `std::vector<StudentGrade>` 存「名字 → 等级」；`char& operator[](std::string_view name)` 先用 `std::find_if` ＋ lambda 查，查不到就 `emplace_back` 再返回引用；验收 `grades["Joe"] = 'A'`、`grades["Frank"] = 'B'` → `Joe has a grade of A` / `Frank has a grade of B`，Rebuild **exit=0、0 warning**、运行 **exit=0** | `operator[]` 必须返回**引用**才可写（`grades["Joe"] = 'A'`）；返回引用后不能再往容器里插入（扩容会让引用失效）；`std::find_if` ＋ lambda 捕获 `name`；`emplace_back(...).grade` 直接拿到新元素的成员引用；⚠️ 缺 `#include <algorithm>` / `<string_view>`，目前靠传递包含 |
 | 2026-11-23（day35） | 小练 69 | `21.6练习2/main.cpp` | 第 21 章 **21.6 第二题：Car 比较运算符 + `std::sort`**：`operator==` / `operator!=` / `operator<` ＋ `operator<<`；`std::sort` 先按 `make`、再按 `model` 排序；验收输出 `(Honda,Accord)` / `(Honda,Civic)` / `(Toyota,Camry)` / `(Toyota,Corolla)`，Rebuild **exit=0、0 warning**、运行 **exit=0** | 比较运算符可按字段组合；`operator<` 让 `std::sort` 可用；`operator<<` 返回 `std::ostream&`；`std::string_view` 初始化 `std::string` 成员 |
@@ -107,10 +82,10 @@ cl /nologo /EHsc /std:c++20 FileName.cpp
 | 2026-11-11 | 小练 56 | `17.1练习/main.cpp` | 第 17 章 **`std::array` 基础**：`constexpr std::array hello{ "h", "e", "l", "l", "o" }`（CTAD ＋ 聚合初始化）＋ `std::size(hello)` ＋ `hello[1]` / `hello.at(1)` / `std::get<1>(hello)` 取同一元素；验收 `The length is 5` / `eee`，Rebuild **exit=0、0 warning** | `std::array<T, N>` 大小编译期固定；CTAD 由元素推出 `const char*`；`std::get<N>` 的下标必须是编译期常量；合法下标下 `[]` 与 `at()` 结果相同，`at()` 多了越界检查 |
 | 2026-11-11 | 小练 57 | `17.2练习/main.cpp` | 第 17 章 **`std::array` 传参**：函数模板 `printArray<T, N>(const std::array<T, N>&)` 打印 `(1,4,9,16)` / `(h,e,l,l,o)` ＋ 长度；用 `bool nomma` 控制逗号，避免首元素前多一个分隔符；验收两行 `The array (...) has length N`，Rebuild **exit=0、0 warning** | `const&` 传参不拷贝；模板同时推 `T` 与 `N`，一个函数覆盖 `int` / `char`；循环上界可直接用 `N`；分隔符用「是否已打印」标志是通用写法 |
 | 2026-11-11 | 小练 58 | `17.3练习/main.cpp` | 第 17 章 **结构体数组**：`struct Item { std::string_view name{}; int gold{}; }` ＋ `constexpr std::array items{ Item{"sword", 5}, ... }` ＋ `printItem` 用 `for (const auto& Item : arr)` 逐项打印；验收 4 行 `A ... costs ... gold.`，Rebuild **exit=0、0 warning** | `std::array` 可以直接装结构体并聚合初始化；范围 `for` 用 `const auto&` 避免拷贝；`std::string_view` 作只读名字；变量名与类型名同名（`Item`）能编译但容易混，建议换名 |
-| 2026-11-09 | 小练 55 | `16章总练习/main.cpp` | 第 16 章 **章总结练习**（章末三题合一）：`Items::Type` 枚举 ＋ `std::vector inventory{ 1, 5, 10 }` ＋ `printInventoryItem`（单复数名）；`toUZ<T>` 用 `static_assert(std::is_integral<T>() || std::is_enum<T>())` 卡住类型再 `static_cast<std::size_t>`；`findMinMaxIndices<T>` 返回 `std::pair<std::size_t, std::size_t>`；`printArray<T>` 用 `comma` 标志控制分隔符；验收 `4 5 6 -1` → 三行 `You have ...` ＋ 两组数组/最值 ＋ 输入组 `( 4 , 5 , 6 )`，空输入 `-1` → `The array has no elements`，非法输入 `abc` 后能恢复；Rebuild **exit=0、0 warning** | 枚举当容器下标要让 `max_items` 哨兵与 `std::size` 对齐（`assert`）；模板返回多个值用 `std::pair` ＋ `first/second`；分隔符用「已打印过」布尔标志，避免首尾多逗号；`std::cin` 失败后先 `clear()` 再 `ignore(max, '\n')`——同一行后续数字会被一起吞掉，若此时已到 EOF 会死循环 |
+| 2026-11-09 | 小练 55 | `16章总练习/main.cpp` | 第 16 章 **章总结练习**（章末三题合一）：`Items::Type` 枚举 ＋ `std::vector inventory{ 1, 5, 10 }` ＋ `printInventoryItem`（单复数名）；`toUZ<T>` 用 `static_assert(std::is_integral<T>() \|\| std::is_enum<T>())` 卡住类型再 `static_cast<std::size_t>`；`findMinMaxIndices<T>` 返回 `std::pair<std::size_t, std::size_t>`；`printArray<T>` 用 `comma` 标志控制分隔符；验收 `4 5 6 -1` → 三行 `You have ...` ＋ 两组数组/最值 ＋ 输入组 `( 4 , 5 , 6 )`，空输入 `-1` → `The array has no elements`，非法输入 `abc` 后能恢复；Rebuild **exit=0、0 warning** | 枚举当容器下标要让 `max_items` 哨兵与 `std::size` 对齐（`assert`）；模板返回多个值用 `std::pair` ＋ `first/second`；分隔符用「已打印过」布尔标志，避免首尾多逗号；`std::cin` 失败后先 `clear()` 再 `ignore(max, '\n')`——同一行后续数字会被一起吞掉，若此时已到 EOF 会死循环 |
 | 2026-11-08 | 小练 49 | `16.1练习/main.cpp` | 第 16 章 **16.1 `std::vector` 入门**：`std::vector square{ 1, 4, 9, 16, 25 }`（CTAD 推 `int`）＋ `std::vector<double> temperature{ 365 }` ＋ `std::vector<int> arr(3)`（圆括号＝3 个 0）后逐个 `std::cin >>` 读入；验收输入 `2 3 4` → `The sum is: 9` / `The product is: 24`，Rebuild **exit=0、0 warning** | 花括号走 `std::initializer_list`（元素须同类型），圆括号是「元素个数 + 初值」；`std::vector<int> arr(3)` 定长 3、元素值初始化 0，下标必须在 `size()` 之内；换行用 `'\n'` 而不是 `std::endl` |
 | 2026-11-08 | 小练 50 | `16.2练习/main.cpp` | 第 16 章 **16.2 长度与下标**：`std::vector arr{ 'h', 'e', 'l', 'l', 'o' }`；`std::size(arr)` 打印元素个数，`arr[1]` 与 `arr.at(1)` 取同一元素；验收 `The array has 5 elements.` / `ee`，Rebuild **exit=0、0 warning** | `std::size` 返回 `std::size_t`（无符号），`std::ssize` 才返回有符号整型；`operator[]` 不做越界检查、`at()` 越界抛 `std::out_of_range`；`std::vector<char>` 不是字符串，末尾没有 `'\0'` |
-| 2026-11-08 | 小练 51 | `16.3练习/16.3_practise.cpp` | 第 16 章 **16.3 越界检查**：函数模板 `printElement(const std::vector<T>& arr, int index)` 先用 `static_cast<int>(std::ssize(arr))` 取有符号长度，再 `index > length - 1 || index < 0` 判越界；验收 `2` / `Invalid index` / `1.1` / `Invalid index`，Rebuild **exit=0、0 warning** | 无符号长度与有符号下标直接比较会把 `-1` 提升成巨大正数 → 先 `ssize` 转有符号；`const std::vector<T>&` 传参不拷贝；一个模板同时覆盖 `int` / `double`；「先判边界再取元素」是可复用的防御写法 |
+| 2026-11-08 | 小练 51 | `16.3练习/16.3_practise.cpp` | 第 16 章 **16.3 越界检查**：函数模板 `printElement(const std::vector<T>& arr, int index)` 先用 `static_cast<int>(std::ssize(arr))` 取有符号长度，再 `index > length - 1 \|\| index < 0` 判越界；验收 `2` / `Invalid index` / `1.1` / `Invalid index`，Rebuild **exit=0、0 warning** | 无符号长度与有符号下标直接比较会把 `-1` 提升成巨大正数 → 先 `ssize` 转有符号；`const std::vector<T>&` 传参不拷贝；一个模板同时覆盖 `int` / `double`；「先判边界再取元素」是可复用的防御写法 |
 | 2026-11-08 | 小练 52 | `16.5练习/main.cpp` | 第 16 章 **16.5 练习**：`getValidNumber(T low, T high)` 用 `do-while` 反复读，`!std::cin` 时 `clear()` ＋ `ignore(max, '\n')`；`findIndex` 找不到返回 `-1`；`findMax(std::vector<T>)` 对空 `vector` 返回 `T{}`；验收输入 `7.7` → `4.4 6.6 7.7 3.3 8.8 2.2 1.1 9.9` / `The number 7.7 has index 2` / `92` / `-13` / `0`，Rebuild **exit=0、0 warning** | `cin >>` 失败后状态位一直置位，必须 `clear()` 清标志 ＋ `ignore()` 丢掉坏字符，否则死循环；空 `vector` 不能取 `arr[0]`，先判 `size() == 0`；模板函数对不同元素类型复用同一套逻辑 |
 | 2026-11-08 | 小练 53 | `16.7练习/main.cpp` | 第 16 章 **16.7 范围 for ＋ 查找**：`isValueInArray(const std::vector<T>&, const T&)` 用范围 `for` 找值；`std::vector<std::string_view> names` 存字面量；调用写 `isValueInArray<std::string_view>(names, getName)`；验收输入 `Holly` → `Holly was found.`、输入 `Bob` → `Bob was not found.`，Rebuild **exit=0、0 warning** | 范围 `for (const auto& x : v)` 只读不拷贝；`std::string` 能隐式转 `std::string_view`，但**模板实参推导不做**这种转换 → 必须显式写 `<std::string_view>`；`vector<string_view>` 指向的字面量生命周期贯穿整个程序 |
 | 2026-11-08 | 小练 54 | `16.8练习/main.cpp` | 第 16 章 **16.8 枚举作下标**：`namespace Animals` 里 `enum Animals { chicken, dog, cat, elephant, duck, snake, max_animals }` ＋ `const std::vector legs{ 2, 4, 4, 4, 2, 0 }`；`assert(std::size(legs) == Animals::max_animals)` 对齐长度；`legs[Animals::elephant]` 取值；验收 `An elephant has 4 legs`，Rebuild **exit=0、0 warning** | 枚举值默认从 0 起递增，可直接当数组下标；`max_animals` 作「数量哨兵」，用 `assert` 卡住「枚举数量 ≠ 数据长度」；`std::size` 对 `vector` 和 C 风格数组都适用；`assert` 只在 Debug 生效，Release 下是空操作 |
@@ -165,13 +140,10 @@ cl /nologo /EHsc /std:c++20 FileName.cpp
 | 2026-10-04 | 小练 02 | `Project2_2倍输出输入值/1.10.cpp` | 站内 1.10 练习：输入一个整数 → 输出它的 2 倍 | `std::cin` 连续读取、算术表达式、`/` 与整数除法 |
 | 2026-10-03 | 小练 01 | `Project1_stdcout_sin_endl/FileName.cpp` | `std::cout` 打印提示 → `std::cin` 读入两个 `int` → 回显 | `#include <iostream>`、`std::cout` / `std::cin`、`int x{ }` 值初始化 |
 
----
+</details>
 
-## 目录结构
-
-> 按 studycpp 章节顺序浏览全部工程 → `00_学习顺序.md`；以下按新增时间与仓库目录展示。
-
-### 最近新增（10/26~11/26）
+<details>
+<summary>工程验收记录</summary>
 
 | 目录 | 内容 | 验收 |
 | --- | --- | --- |
@@ -221,226 +193,41 @@ cl /nologo /EHsc /std:c++20 FileName.cpp
 | `11.8练习/` | 11.8 非类型模板参数：`factorial<N>()` ＋ `static_assert` | exit=0、0 warning；`factorial<-3>` 的 E2784 原文留注释 |
 | `11.9问题二/` | 11.9 Q2：`add<T>` / `mult<T,U>` / `sub<T,U>` 三个函数模板 | exit=0、0 warning；输出 `5 / 4.6 / 6 / 3.6 / 1 / 1.5 / 2.5` |
 
-<details>
-<summary>展开完整目录树</summary>
-
-```
-cpp_practise/
-├── README.md
-├── 00_学习顺序.md                          ← 按章节顺序排列的 75 个练习工程索引
-├── 21章总结练习/                           第 21 章章末 · Average
-│   └── main.cpp                             累加与输出
-├── 21章练习2/                              第 21 章章末 · IntArray
-│   └── main.cpp                             动态数组与深拷贝
-├── 21章练习3/                              第 21 章章末 · FixedPoint2
-│   └── main.cpp                             定点数进位与显式转换
-├── .gitignore
-├── Directory.Build.props                  ← 全仓库编译选项：让 MSVC 按 UTF-8 读源码（见「源文件编码」）
-├── Project1_stdcout_sin_endl/             小练 01：输入输出
-│   └── FileName.cpp                       源码：读入两个整数并回显（另有 .slnx / .vcxproj 等工程文件）
-├── Project2_2倍输出输入值/                  站内 1.10 练习：输入整数 → 输出 2 倍
-│   └── 1.10.cpp
-├── 1.8自测/                                站内 1.8 自测：字面值与操作符
-│   └── 1.8practise.cpp
-├── 10.4交付任务/                           10/4 交付：BMI 计算（1.10 自己设计的程序）
-│   └── main.cpp
-├── 2.0~2.3练习/                            站内 2.0~2.3 自测：函数实验台（返回值 / void / 按值传递 / 复用）
-│   └── 2.1~2.3_practise.cpp
-├── 2.4~2.6练习/                            站内 2.4~2.6 自测：局部变量 / 函数动机 / 前向声明 + 报错实验（10/08 起含 2.7）
-│   ├── 2.4~2.6_practise.cpp
-│   └── add_test.cpp                        2.7 多代码文件：`Add_Test` 的定义（被主文件跨文件调用）
-├── 2.9示例测试/                            站内 2.9 示例照敲：条件编译 `#define PRINT_JOE` / `#ifdef PRINT_BOB`
-│   └── 2.9test.cpp
-├── 2.9~2.11练习/                           **单开的新工程**（没在 2.4~2.6 上续写）：站内 2.9~2.11 自测
-│   ├── 2.9~2.11_practise.cpp               只 `#include "add.h"` + 调用 `add`（实验报错原文留在注释里）
-│   ├── add.h                               include guard + **只放声明**（`int add(int x, int y);`）
-│   └── add.cpp                             放定义（已 `#include "add.h"`，编译器可核对声明与定义一致）
-├── 2.12简易计算器/                         站内 2.12 产出（10/11）：**自己设计 + 自己拆函数**的三文件版简易计算器
-│   ├── simple_calculate.cpp                `main` 装配四步：**先算再打印**（`int result{ getResult(...) };`）
-│   ├── service.h                           `#pragma once` + **只放声明**（第一条就是 `char getSymbol();`）
-│   └── service.cpp                         `#include "service.h"` + **四个函数定义**（`if / else if` 链分派）
-├── 4.2sizeof表/                             站内 4.0~4.2 产出（10/12）：`sizeof` 与「大小由实现决定」
-│   └── 4.2_sizeof_form.cpp                 打印 9 种基本类型字节数 + `sizeof(x)`；`sizeof(void)` 的报错原文留在注释里
-├── 无符号整数及溢出测试/                      站内 4.3~4.6 实验（10/13）：有符号 / 无符号与「环绕」
-│   ├── 无符号整数及溢出测试(4.3~4.6).slnx
-│   └── 源.cpp                               `unsigned short` 溢出（`65536` 环绕成 `0`、`-1` 环绕成 `65535`）+ 有符号与无符号混用（`s < u` 走 `else`）
-├── 4.7~4.12练习/                             站内 **4.12 章末练习一**（10/14）：把 2.12 的**整数**计算器改成**浮点**版
-│   ├── 4.7~4.12练习.slnx / .vcxproj         **单开新工程**（源文件都在本文件夹里，不再跨工程引用）
-│   ├── service.h / service.cpp              `double getFirstNumber / getSecondNumber / getResult` —— **声明与定义逐字一致**
-│   └── 4.7~4.12_practise_1.cpp              `main`：三次输入 → `double result{ getResult(x, op, y) };` → 打印
-├── 4.12练习2/                                站内 **4.12 章末练习二 + 8.15 Q1**（10/14 建，10/22 改）：塔顶落球
-│   ├── 4.12练习2.slnx / .vcxproj             **单开新工程**（10/22 源文件改名，`ProjectName` 改为「4.12练习2(8.15总结修改任务)」）
-│   └── 4.12(8.15)_practise_2.cpp             `getTowerHeight` / `calculateBallHeight` / `printBallHeight` / `calculateAndPrintBallHeight` ＋ `main` 用 **`while` 循环**（0 秒起，落地即停）
-├── 5.0~5.1练习/                              站内 **5.0~5.1**（10/15）：圆面积 —— 命名常量 ＋ `const`
-│   ├── 5.0~5.1练习.slnx / .vcxproj            **单开新工程**（Debug / x64，没在 4.12 上续写）
-│   ├── service.h                              `#pragma once` + 两条函数声明 + **`const double kPi{ 3.14 };`**
-│   ├── service.cpp                            `kGetRadius()`（`std::cin` 读半径）/ `kGetResult(radius)`（`radius * radius * kPi`）；⚠️ **原名 `servise.cpp`，10/15 改名并已同步 `.vcxproj` / `.filters`**
-│   └── 5.0~5.1_practise.cpp                   `main`：取半径 → 算面积 → 打印
-├── 5.2~5.7练习/                              站内 **5.2~5.7**（10/16）：伤害计算器 —— `constexpr` ＋ `inline` 变量 ＋ 条件运算符
-│   ├── 5.2~5.7练习.slnx / .vcxproj            **单开新工程**（Debug / x64）
-│   ├── service.h                              `#pragma once` ＋ `inline constexpr double kCritMul{ 2.0 }` / `kNormalMul{ 1.0 }` ＋ `constexpr kCritMultiplier(bool)`（5.5 条件运算符）＋ `constexpr kDamegeCulculate(akt, defence, mult)`
-│   ├── service.cpp                            三个取数函数 `kGetAktDate` / `kGetDefendDate` / `kGetCritDate` —— 每个只 `std::cin` 一个值、`return` 一个值
-│   └── damage_calculator.cpp                  `main`：三次取数 → `kDamegeCulculate(akt, defence, kCritMultiplier(crit))` → **负伤害夹 0** → 打印
-├── 5.8习题/                                  站内 **5.8 习题**（10/17）：姓名长度 + 年龄求和
-│   ├── 5.8习题.slnx / .vcxproj               **单开新工程**（Debug / x64）
-│   └── 源.cpp                                `std::getline` 读整行 + `std::ssize(name)` 取有符号长度 + `age + len_name`
-├── 5.11练习/                                站内 **5.11 习题**（10/17）：两个人比年龄
-│   ├── 5.11练习.slnx / .vcxproj              **单开新工程**（Debug / x64）
-│   └── 5.11_practise.cpp                    `kGetName` / `kGetAge` / `kCompare` + `main` 两轮输入 → 打印更年长者
-├── 六章总结练习/                             站内 **6.7 第 6 章总结题**（10/18）：数量短语 ＋ 苹果复数
-│   ├── 六章总结练习.slnx / .vcxproj          **单开新工程**（Debug / x64）
-│   └── section_six_practise.cpp            `getQuantityPhrase` / `getApplesPluralized`
-├── 7.2练习/                                  站内 **7.2 局部变量**（10/18）：两整数排序 / 交换
-│   ├── 7.2练习.slnx / .vcxproj               **单开新工程**（Debug / x64）
-│   └── 7.2_practise.cpp                      `smaller` / `larger` ＋ 临时变量交换
-├── 7.13第七章总结练习/                        站内 **7.13 Q2**（10/20）：`constants.h` ＋ 班级人数比较
-│   ├── 7.13第七章总结练习.slnx / .vcxproj    **单开新工程**（Debug / x64）
-│   ├── 7.13_practise.cpp                     `main`：读取人数并与 `Constants::maxClassSize` 比较
-│   └── constants.h                           `#pragma once` ＋ `inline constexpr int maxClassSize{ 35 };`
-├── 7.13问题3/                                站内 **7.13 Q3**（10/20）：静态局部变量累加器
-│   ├── 7.13问题3.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 7.13_practise.cpp                     `accumulate(int)` 用 `static int` 保存累计和
-├── 8.5练习/                                  站内 **8.5**（10/21）：`switch` 版四则计算器
-│   ├── 8.5练习.slnx / .vcxproj               **单开新工程**（Debug / x64）
-│   └── 8.5_practise.cpp                      `calculate(x, y, sign)`：`switch` 分派 `+ - * / %`，`default` 兜底
-├── 8.7练习2~4/                                站内 **8.7 Q2~Q4**（10/21）：字母表 ＋ 两个三角形
-│   ├── 8.7练习2~4.slnx / .vcxproj            **单开新工程**（Debug / x64）
-│   ├── head.h                                `#pragma once` ＋ 两条函数声明
-│   ├── 8.7_practise_2~4.cpp                  `main`：`a~z` 字符＋码值，再调用两个三角形函数
-│   └── q3.cpp                                `kCout_Five_To_One`（5→1 递减）/ `k_Reverse_One_To_Five`（带前导空格的 1 / 2 1 / … / 5 4 3 2 1）
-├── 8.9练习/                                  站内 **8.9 `for`**（10/22）：偶数表 ＋ 累加 ＋ fizzbuzz
-│   ├── 8.9练习.slnx / .vcxproj               **单开新工程**（Debug / x64）
-│   └── 8.9_practise.cpp                      `sumTo(n)` / `fizzbuzz(n)` ＋ `main` 里 0~20 偶数
-├── 8.15问题2/                                站内 **8.15 Q2**（10/22）：`isPrime` ＋ `assert`
-│   ├── 8.15问题2.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 8.15_practise_q2.cpp                  `#undef NDEBUG` ＋ 17 条 `assert`，输出 `Success!`
-├── 8.15_practise问题3/                       站内 **8.15 Q3**（10/22）：猜数字（7 次机会 ＋ 重开）
-│   ├── 8.15_practise问题3.slnx / .vcxproj    **单开新工程**（Debug / x64，含 `random.h`）
-│   ├── random.h                              8.14 的 `Random` 命名空间（`inline` 全局 `mt19937` ＋ `get`）
-│   └── 8.15_practise_q3.cpp                   `while` 外层重开 / 内层 7 次 ＋ too high / too low 提示
-├── 第十章总结练习/                           站内 **10.9 章末总结**（10/24）：角度转弧度
-│   ├── 第十章总结练习.slnx / .vcxproj        **单开新工程**（Debug / x64）
-│   └── 10.9_practise.cpp                     `namespace constants` ＋ `constexpr pi` ＋ `using Degrees/Radians`
-├── 11.8练习/                                  站内 **11.8 非类型模板参数**（10/25）：`factorial<N>()`
-│   ├── 11.8练习.slnx / .vcxproj               **单开新工程**（Debug / x64）
-│   └── 11.8_practise.cpp                      `static_assert` 0/3/5；`factorial<-3>` 的 E2784 原文留注释
-├── 11.9问题二/                                站内 **11.9 Q2**（10/25）：多类型函数模板
-│   ├── 11.9问题二.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 11.9_practise.cpp                      `add<T>` / `mult<T,U>` / `sub<T,U>`
-├── 12章练习/                                 第 12 章 E1~E4（10/26）：空指针 / const 指针 / 指针传参 / 返回引用与指针
-│   ├── 12章练习.slnx / .vcxproj              **单开新工程**（Debug / x64）
-│   └── 12_practise_extral.cpp                E1 `printValue` / E3 `addOne`+`swap` / E4 `at`+`find`；`bad` 以注释保留 C4172
-├── 12.14 十二章总结练习/                      站内 12.14 总结题（10/26）：`sort2` 两引用参数排序
-│   ├── 12.14 十二章总结练习.slnx / .vcxproj   **单开新工程**（Debug / x64）
-│   └── 12.14_practise.cpp                    `sort2(int&, int&)` + `std::swap`
-├── 13.1练习/                                 站内 13.1 非限定枚举（10/28）：`namespace MonsterType` ＋ 同名 `enum`
-│   ├── 13.1练习.slnx / .vcxproj              **单开新工程**（Debug / x64）
-│   └── 13.1_practise.cpp                     实例化 `troll`，输出底层整数 `2`
-├── 13.3练习/                                 站内 13.3 限定枚举（10/28）：`Animal` 名称与腿数
-│   ├── 13.3练习.slnx / .vcxproj              **单开新工程**（Debug / x64）
-│   └── 13.3_practise.cpp                     `getAnimalName` ＋ `printNumberOfLegs`
-├── 13.7练习/                                 站内 13.7 结构体传参（10/28）：`Advertising`
-│   ├── 13.7练习.slnx / .vcxproj              **单开新工程**（Debug / x64）
-│   └── 13.7_practise_1.cpp                   `getAdvertising` 返回结构体；`const&` 打印；总收益公式
-├── 13.7练习2/                                站内 13.7 结构体传参（10/28）：`Fraction`
-│   ├── 13.7练习2.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 13.7_practise_2.cpp                   `multiply` 两分数相乘；`2/3 × 4/5` → `8/15`
-├── 13.13练习2/                               站内 13.13 类模板（10/29）：`Triad<T>`
-│   ├── 13.13练习2.slnx / .vcxproj            **单开新工程**（Debug / x64）
-│   └── 13.13_practise_2.cpp                  `print(const Triad<T>&)`；CTAD 推 `int` / `double`
-├── 13章总结练习/                             站内第 13 章总结（10/29）：`Monster`
-│   ├── 13章总结练习.slnx / .vcxproj          **单开新工程**（Debug / x64）
-│   └── 13_practise.cpp                       嵌套 `enum Type` ＋ `switch` 名称映射
-├── 14.0练习/                                 站内 14.0 OOP 引入（10/29）：枚举版
-│   ├── 14.0练习.slnx / .vcxproj              **单开新工程**（Debug / x64）
-│   └── 14.0_practise.cpp                     `AnimalType` ＋ `animalName` / `numLegs`
-├── 14.0练习2/                                站内 14.0 OOP 引入（10/29）：struct 版
-│   ├── 14.0练习2.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 14.0_practise.cpp                     四个物种结构体 ＋ 默认成员
-├── 14.2练习1/                                站内 14.2 成员函数（10/29）：`IntPair::print`
-│   ├── 14.2练习1.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 14.2_practise_1.cpp                   成员函数访问自带成员
-├── 14.2练习2/                                站内 14.2 成员函数（10/29）：`print` ＋ `isEqual`
-│   ├── 14.2练习2.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 14.2_practise_2.cpp                   同类型 `const&` 参数；相等判定
-├── 14.4练习/                                站内 14.4 访问说明符（11/01）：`Point3d`
-│   ├── 14.4练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 14.4_practise.cpp                    私有成员 ＋ `setValues` / `print() const` / `isEqual`
-├── 14.9练习/                                站内 14.9 成员初始化列表（11/01）：`Ball`
-│   ├── 14.9练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 14.9_practise.cpp                    初始化列表 ＋ `getColor()` 返回 `const std::string&`
-├── 14.11练习/                               站内 14.11 委托构造函数（11/02）：`Ball`
-│   ├── 14.11练习.slnx / .vcxproj            **单开新工程**（Debug / x64）
-│   └── 14.11_practise.cpp                   委托构造 `Ball(double)` → `Ball(string_view, double)`
-├── 14章练习1/                               第 14 章总结（11/02）：`Point2d`
-│   ├── 14章练习1.slnx / .vcxproj            **单开新工程**（Debug / x64）
-│   └── 14conclude_practise_1.cpp            `= default` ＋ 两参构造 ＋ `distanceTo(const&) const`
-├── 15.4练习/                                站内 15.4 类模板成员函数（11/04）：`Triad`
-│   ├── 15.4练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 15.4_practise.cpp                    类外定义模板成员函数 ＋ `const` 访问函数
-├── 15.6练习/                                站内 15.6 静态成员函数（11/05）：`Random`
-│   ├── 15.6练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 15.6_practise.cpp                    `generate()` ＋ `static inline mt19937` ＋ `get(1, 6)`
-├── 15.8练习/                                站内 15.8 友元成员函数（11/05）：`Point3d` / `Vector3d`
-│   ├── 15.8练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   ├── Point3d.h / Point3d.cpp
-│   ├── Vector3d.h / Vector3d.cpp
-│   └── 15.8_practise.cpp
-├── 15章总结练习/                             站内 15.10 第 15 章总结（11/06）：`Monster`
-│   ├── 15章总结练习.slnx / .vcxproj         **单开新工程**（Debug / x64）
-│   ├── main.cpp                             `Monster` ＋ `MonsterGenerator::generate`
-│   └── Random.h                             header-only PRNG（`inline` 变量/函数）
-├── 16.1练习/                                第 16 章 16.1 `std::vector` 入门（11/06）
-│   ├── 16.1练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             列表初始化 / 定长构造 / 下标读入
-├── 16.2练习/                                第 16 章 16.2 长度与下标（11/06）
-│   ├── 16.2练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             `std::size` ＋ `operator[]` / `at()`
-├── 16.3练习/                                第 16 章 16.3 越界检查（11/06）
-│   ├── 16.3练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── 16.3_practise.cpp                    `printElement` ＋ `std::ssize` 判边界
-├── 16.5练习/                                第 16 章 16.5 练习（11/06）
-│   ├── 16.5练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             输入校验循环 ＋ `findIndex` / `findMax`
-├── 16.7练习/                                第 16 章 16.7 范围 for（11/08）
-│   ├── 16.7练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             `isValueInArray` 模板 ＋ `vector<string_view>`
-├── 16.8练习/                                第 16 章 16.8 枚举作下标（11/08）
-│   ├── 16.8lianxi.slnx / .vcxproj           **单开新工程**（Debug / x64；工程名沿用旧名）
-│   └── main.cpp                             `enum Animals` ＋ `legs` ＋ `assert`
-├── 16章总练习/                              第 16 章章总结（11/09）
-    ├── 16章总练习.slnx / .vcxproj           **单开新工程**（Debug / x64）
-    └── main.cpp                             `Items` 库存 / `toUZ` / `findMinMaxIndices` / `printArray`
-├── 17.1练习/                                第 17 章 17.1 `std::array` 基础（11/11）
-│   ├── 17.1练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             `std::size` ＋ `[]` / `at()` / `std::get`
-├── 17.2练习/                                第 17 章 17.2 传参（11/11）
-│   ├── 17.2练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             `printArray<T, N>(const std::array<T, N>&)`
-├── 17.3练习/                                第 17 章 17.3 结构体数组（11/11）
-│   ├── 17.3练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             `struct Item` ＋ `std::array<Item, 4>`
-├── 17.5练习/                                第 17 章 动物表（11/12）
-│   ├── 17.5练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             `std::array<Animals::Data, 6>` ＋ `operator>>`
-├── 17.6练习/                                第 17 章 完全平方数（11/12）
-│   ├── 17.6练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             `constexpr int a[4]` ＋ 范围 `for`
-├── 17.9练习/                                第 17 章 C 字符串反向打印（11/13）
-│   ├── 17.9练习.slnx / .vcxproj             **单开新工程**（Debug / x64）
-│   └── main.cpp                             `printCStringBackwards` 指针走到 `'\0'` 再反向输出
-└── 17章总练习/                              第 17 章章总结 · 药水商店（11/13）
-    ├── 17章总练习.slnx / .vcxproj           **单开新工程**（Debug / x64）
-    ├── main.cpp                             `Potion` 枚举 / `Player` / 购买循环 / 背包结算
-    └── Random.h                             `Random::get` 随机初始金币
-```
-
 </details>
 
-> `.vs/`、`x64/`，以及 VS 2026 为**每个工程**生成的同名中间目录（`Project1.e7d0550b/`、`2.4~2.6练习/2.4~2.6练习/` 这类）都是本机构建产物，已被 `.gitignore` 排除，不会进仓库。
-> 如果以后 VS 又生成了新的中间目录，把它加进 `.gitignore` 即可。
+## 知识点索引
 
----
+按章节查知识点和对应练习。
+
+<details>
+<summary>展开章节知识点</summary>
+
+| 章节 | 知识点 | 对应产出 |
+| --- | --- | --- |
+| 第 1 章 | 程序结构、`main`、`#include`、`std::cout` / `std::cin`、变量声明与值初始化、字面值、运算符优先级与结合性、副作用 | `Project1_stdcout_sin_endl/`、`1.8自测/`、`Project2_2倍输出输入值/` |
+| 第 2 章 | 函数声明与定义、返回值、参数、按值传递、局部变量与生命周期、多代码文件、头文件与 include guard、预处理与条件编译、命名空间 | `2.0~2.3练习/`、`2.4~2.6练习/`、`2.9示例测试/`、`2.9~2.11练习/`、`2.12简易计算器/` |
+| 第 3 章 | 调试：断点、监视、调用堆栈、逐语句 / 逐过程 | —（本仓无独立工程） |
+| 第 4 章 | 基本类型与 `sizeof`、有无符号、溢出与环绕、浮点精度、`static_cast`、`if / else` 分支、布尔逻辑 | `4.2sizeof表/`、`无符号整数及溢出测试/`、`4.7~4.12练习/`、`4.12练习2/` |
+| 第 5 章 | `const` / `constexpr`、字面值与进制、条件运算符、`inline` 变量、`std::string`、`std::string_view`、`std::getline`、`std::ssize` | `5.0~5.1练习/`、`5.2~5.7练习/`、`5.8习题/`、`5.11练习/` |
+| 第 6 章 | 运算符优先级与结合性、算术 / 取模 / `std::pow`、自增自减与副作用、逗号运算符、关系运算与浮点比较、逻辑运算与短路 | `六章总结练习/` |
+| 第 7 章（7.0~7.13） | 代码块与块作用域、命名空间与 `::`、局部变量、全局变量、名称遮挡、内部/外部链接、`static` 局部变量、`inline constexpr` | `7.2练习/`、`7.13第七章总结练习/`、`7.13问题3/` |
+| 第 8 章（8.0~8.15） | 控制流、`if / else if / else` 链、`switch`（`case` / `default` / 穿透）、`goto`、`while` / `do-while` / `for`、`break` / `continue`、嵌套循环、随机数（`mt19937` / 种子 / 分布）、`assert` | `8.5练习/`、`8.7练习2~4/`、`8.9练习/`、`4.12练习2/`、`8.15问题2/`、`8.15_practise问题3/` |
+| 第 9 章（9.0~9.6） | 代码测试、代码覆盖率、常见语义错误、检测与处理错误、`std::cin` 无效输入、`assert` | `8.15问题2/`（`assert`）；其余本章无独立工程 |
+| 第 10 章（10.0~10.9） | 隐式转换、数值提升 / 数值转换、窄化与列表初始化、算术转换、`static_cast`、`typedef` / `using`、`auto`、函数返回类型推导 | `第十章总结练习/` |
+| 第 11 章（11.0~11.9） | 函数重载、重载决议、`= delete`、默认参数、函数模板、模板实例化、多模板类型、非类型模板参数 | `11.8练习/`、`11.9问题二/` |
+| 第 12 章（12.0~12.14） | 值类别、左值引用、`const` 引用、引用传参、指针、空指针、指针与 `const`、指针传参、返回引用/指针、in/out 参数、`auto` 推导 | `12章练习/`、`12.14 十二章总结练习/` |
+| 第 13 章（13.1~13.14） | 非限定 / 限定枚举、枚举输入输出、`struct` 定义与初始化、成员默认初始化、结构体按值 / 引用 / 指针传参、成员选择、类模板与 CTAD、模板别名 | `13.1练习/`、`13.3练习/`、`13.7练习/`、`13.7练习2/`、`13.13练习2/`、`13章总结练习/` |
+| 第 14 章（14.0~14.16） | OOP 引入（数据 + 行为）、成员函数与隐式 `this`、`struct` 默认 `public`、同类型 `const&` 参数、访问说明符、`const` 成员函数、构造函数与成员初始化列表、委托构造、临时对象、拷贝构造、拷贝省略、转换构造与 `explicit` | `14.0练习/`、`14.0练习2/`、`14.2练习1/`、`14.2练习2/`、`14.4练习/`、`14.9练习/`、`14.11练习/`、`14章练习1/` |
+| 第 15 章（15.0~15.8、15.10） | 隐藏的 `this` 指针、类与头文件、嵌套类型、析构函数简介、类模板成员函数、静态成员变量、静态成员函数、友元成员函数、第 15 章总结 | `15.4练习/`、`15.6练习/`、`15.8练习/`、`15章总结练习/`（15.7 / 15.9 未单独取证） |
+| 第 16 章（16.1~16.13） | `std::vector` 初始化与定长构造、`std::size` / `std::ssize`、`operator[]` 与 `at()`、越界检查、范围 `for`、枚举作下标、`assert` 校验长度、`std::pair` 返回多值、`static_assert` 限型转换 `toUZ`、分隔符标志 | `16.1练习/`、`16.2练习/`、`16.3练习/`、`16.5练习/`、`16.7练习/`、`16.8练习/`、`16章总练习/`（16.9~16.13 为纯阅读节、无配套工程） |
+| 第 17 章（17.1~17.13） | `std::array` 定长数组、CTAD、`std::size`、`operator[]` 与 `at()`、`std::get<N>` 编译期下标、`const std::array<T, N>&` 传参、函数模板 `T` / `N` 推导、结构体数组与范围 `for`、枚举下标查表、`operator>>` 失败置位、`constexpr` C 风格数组、C 风格数组退化、`sizeof` 求长度、指针运算、C 风格字符串与 `'\0'`、指针反向遍历、第 17 章总结（17.10~17.13 纯阅读，具体节名以站点目录为准） | `17.1练习/`、`17.2练习/`、`17.3练习/`、`17.5练习/`、`17.6练习/`、`17.9练习/`、`17章总练习/` |
+| 第 18 章（18.0~18.3） | 排序（冒泡 / 选择）、迭代器与半开区间、标准库算法、计时 | `18.0练习/`（冒泡排序；18.1~18.3 为阅读节，无习题） |
+| 第 19 章（19.0~19.4） | 堆与栈、`new`/`delete` 配对、动态数组、悬空指针、内存泄漏、动态多维数组、`void` 指针 | `19.1练习/`（19.1 习题；`new[]`/`delete[]` 已配对；19.4 习题未交付） |
+| 第 20 章（20.0，暂停） | 函数指针 / `std::function` | `20.0练习/`（**暂停，未计入进度**；20.1~20.7 未开始） |
+| 第 21 章（21.0~21.14） | 运算符重载、友元、`operator*`、流插入和流提取、比较运算符、`std::sort`、`operator[]`、`operator()`、类型转换、拷贝赋值、自我赋值、深浅拷贝、运算符重载与函数模板 | `21.1练习/`、`21.3练习/`、`21.6练习/`、`21.6练习2/`、`21.8练习/`、`21.9练习/`、三个 21.14 章末练习 |
+| 工程实践 | 多工程组织、`.vcxproj` / `.filters` 同步、MSBuild `Rebuild`、`Directory.Build.props` 统一编译选项、UTF-8 源码字符集 | 全仓库 |
+
+</details>
 
 ## 编译 / 链接错误速查
 
@@ -494,8 +281,6 @@ cpp_practise/
 
 > 🔍 **2.10 / 2.11 顺带核实的一条（2026-10-10）**：头文件里**只有声明**时，重复包含**其实不报错**（同一个函数声明多次是合法的）—— include guard 不是为「声明」兜底，而是为**将来头里会出现的定义 / 类型 / 常量**兜底。反过来，一旦头里放了**定义**，两个 `.cpp` 各编译一次就得到两份定义 → 链接期 `LNK1169`。所以规矩是：**头文件只放声明，定义放 `.cpp`**。
 
----
-
 ## 源文件编码
 
 > 踩过坑，别再踩。
@@ -529,44 +314,10 @@ cpp_practise/
   ```
 - **2026-10-18 实测**：`六章总结练习` 与 `7.2练习` 的源文件都是无 BOM 的 UTF-8，靠 `Directory.Build.props` 零警告编过（其中 `六章总结练习` 含中文注释）。
 
----
-
-## 知识点索引
-
-> 按 studycpp 章节整理，用于面试前快速回忆；每条都能在对应工程里找到可运行代码。
-
-| 章节 | 知识点 | 对应产出 |
-| --- | --- | --- |
-| 第 1 章 | 程序结构、`main`、`#include`、`std::cout` / `std::cin`、变量声明与值初始化、字面值、运算符优先级与结合性、副作用 | `Project1_stdcout_sin_endl/`、`1.8自测/`、`Project2_2倍输出输入值/` |
-| 第 2 章 | 函数声明与定义、返回值、参数、按值传递、局部变量与生命周期、多代码文件、头文件与 include guard、预处理与条件编译、命名空间 | `2.0~2.3练习/`、`2.4~2.6练习/`、`2.9示例测试/`、`2.9~2.11练习/`、`2.12简易计算器/` |
-| 第 3 章 | 调试：断点、监视、调用堆栈、逐语句 / 逐过程 | —（本仓无独立工程） |
-| 第 4 章 | 基本类型与 `sizeof`、有无符号、溢出与环绕、浮点精度、`static_cast`、`if / else` 分支、布尔逻辑 | `4.2sizeof表/`、`无符号整数及溢出测试/`、`4.7~4.12练习/`、`4.12练习2/` |
-| 第 5 章 | `const` / `constexpr`、字面值与进制、条件运算符、`inline` 变量、`std::string`、`std::string_view`、`std::getline`、`std::ssize` | `5.0~5.1练习/`、`5.2~5.7练习/`、`5.8习题/`、`5.11练习/` |
-| 第 6 章 | 运算符优先级与结合性、算术 / 取模 / `std::pow`、自增自减与副作用、逗号运算符、关系运算与浮点比较、逻辑运算与短路 | `六章总结练习/` |
-| 第 7 章（7.0~7.13） | 代码块与块作用域、命名空间与 `::`、局部变量、全局变量、名称遮挡、内部/外部链接、`static` 局部变量、`inline constexpr` | `7.2练习/`、`7.13第七章总结练习/`、`7.13问题3/` |
-| 第 8 章（8.0~8.15） | 控制流、`if / else if / else` 链、`switch`（`case` / `default` / 穿透）、`goto`、`while` / `do-while` / `for`、`break` / `continue`、嵌套循环、随机数（`mt19937` / 种子 / 分布）、`assert` | `8.5练习/`、`8.7练习2~4/`、`8.9练习/`、`4.12练习2/`、`8.15问题2/`、`8.15_practise问题3/` |
-| 第 9 章（9.0~9.6） | 代码测试、代码覆盖率、常见语义错误、检测与处理错误、`std::cin` 无效输入、`assert` | `8.15问题2/`（`assert`）；其余本章无独立工程 |
-| 第 10 章（10.0~10.9） | 隐式转换、数值提升 / 数值转换、窄化与列表初始化、算术转换、`static_cast`、`typedef` / `using`、`auto`、函数返回类型推导 | `第十章总结练习/` |
-| 第 11 章（11.0~11.9） | 函数重载、重载决议、`= delete`、默认参数、函数模板、模板实例化、多模板类型、非类型模板参数 | `11.8练习/`、`11.9问题二/` |
-| 第 12 章（12.0~12.14） | 值类别、左值引用、`const` 引用、引用传参、指针、空指针、指针与 `const`、指针传参、返回引用/指针、in/out 参数、`auto` 推导 | `12章练习/`、`12.14 十二章总结练习/` |
-| 第 13 章（13.1~13.14） | 非限定 / 限定枚举、枚举输入输出、`struct` 定义与初始化、成员默认初始化、结构体按值 / 引用 / 指针传参、成员选择、类模板与 CTAD、模板别名 | `13.1练习/`、`13.3练习/`、`13.7练习/`、`13.7练习2/`、`13.13练习2/`、`13章总结练习/` |
-| 第 14 章（14.0~14.16） | OOP 引入（数据 + 行为）、成员函数与隐式 `this`、`struct` 默认 `public`、同类型 `const&` 参数、访问说明符、`const` 成员函数、构造函数与成员初始化列表、委托构造、临时对象、拷贝构造、拷贝省略、转换构造与 `explicit` | `14.0练习/`、`14.0练习2/`、`14.2练习1/`、`14.2练习2/`、`14.4练习/`、`14.9练习/`、`14.11练习/`、`14章练习1/` |
-| 第 15 章（15.0~15.8、15.10） | 隐藏的 `this` 指针、类与头文件、嵌套类型、析构函数简介、类模板成员函数、静态成员变量、静态成员函数、友元成员函数、第 15 章总结 | `15.4练习/`、`15.6练习/`、`15.8练习/`、`15章总结练习/`（15.7 / 15.9 未单独取证） |
-| 第 16 章（16.1~16.13） | `std::vector` 初始化与定长构造、`std::size` / `std::ssize`、`operator[]` 与 `at()`、越界检查、范围 `for`、枚举作下标、`assert` 校验长度、`std::pair` 返回多值、`static_assert` 限型转换 `toUZ`、分隔符标志 | `16.1练习/`、`16.2练习/`、`16.3练习/`、`16.5练习/`、`16.7练习/`、`16.8练习/`、`16章总练习/`（16.9~16.13 为纯阅读节、无配套工程） |
-| 第 17 章（17.1~17.13） | `std::array` 定长数组、CTAD、`std::size`、`operator[]` 与 `at()`、`std::get<N>` 编译期下标、`const std::array<T, N>&` 传参、函数模板 `T` / `N` 推导、结构体数组与范围 `for`、枚举下标查表、`operator>>` 失败置位、`constexpr` C 风格数组、C 风格数组退化、`sizeof` 求长度、指针运算、C 风格字符串与 `'\0'`、指针反向遍历、第 17 章总结（17.10~17.13 纯阅读，具体节名以站点目录为准） | `17.1练习/`、`17.2练习/`、`17.3练习/`、`17.5练习/`、`17.6练习/`、`17.9练习/`、`17章总练习/` |
-| 第 18 章（18.0~18.3） | 排序（冒泡 / 选择）、迭代器与半开区间、标准库算法、计时 | `18.0练习/`（冒泡排序；18.1~18.3 为阅读节，无习题） |
-| 第 19 章（19.0~19.4） | 堆与栈、`new`/`delete` 配对、动态数组、悬空指针、内存泄漏、动态多维数组、`void` 指针 | `19.1练习/`（19.1 习题；`new[]`/`delete[]` 已配对；19.4 习题未交付） |
-| 第 20 章（20.0，暂停） | 函数指针 / `std::function` | `20.0练习/`（**暂停，未计入进度**；20.1~20.7 未开始） |
-| 第 21 章（21.0~21.14） | 运算符重载、友元、`operator*`、流插入和流提取、比较运算符、`std::sort`、`operator[]`、`operator()`、类型转换、拷贝赋值、自我赋值、深浅拷贝、运算符重载与函数模板 | `21.1练习/`、`21.3练习/`、`21.6练习/`、`21.6练习2/`、`21.8练习/`、`21.9练习/`、三个 21.14 章末练习 |
-| 工程实践 | 多工程组织、`.vcxproj` / `.filters` 同步、MSBuild `Rebuild`、`Directory.Build.props` 统一编译选项、UTF-8 源码字符集 | 全仓库 |
-
----
-
 ## 提交约定
 
-- 每学完一节、每天至少一次 commit
-- message 形如：`day02: chapter1 1.0-1.2 + LC704/LC27 + 3 mini programs`
-- 源码进仓库，构建产物（`.vs/` `x64/` 等）一律不进
-- README 的「练习记录」表**在每次提交之后**补上当天那一行（2026-10-10 起由 DSH 代笔）
-- 报错原文一律写**自己屏幕上抄下来的**；教材版本（studycpp 2.6 写的是 `LNK2001`）可能与本机编号不同，**以实测为准**
-- 提交前先更新「当前进度」与「练习记录」；`git add` 具体文件，不要 `git add -A`（根目录 `AGENTS.md` 不提交）。
+- 使用 `dayNN: <当天内容摘要>`，提交前更新当前进度与练习记录。
+- 新增 `.cpp` 或 `.h` 时同步更新 `.vcxproj` 和 `.vcxproj.filters`。
+- 验收使用 MSBuild Debug / x64 `Rebuild`，要求退出码为 0、零警告，程序输出逐行与预期比对。
+- 暂存本次练习及相关文档。`.vs/`、`x64/`、`.exe` 等构建产物和本地 `AGENTS.md` 留在本机。
+- 记录报错时使用实际构建输出里的编号与原文。
